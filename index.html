@@ -1,50 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Untitled</title>
-    
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html><html lang="pt">
+<html lang="pt">
 <head>
 <meta charset="UTF-8">
 <title>Plataforma de Investimento</title>
+
+<!-- Responsivo para celular/tablet -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-body{margin:0;font-family:Arial;background:#0a0f1f;color:#fff}
-.hidden{display:none}
-.container{max-width:1100px;margin:auto;padding:20px}
-.card{background:#111a33;border-radius:14px;padding:20px;margin-bottom:20px}
-h2,h3{color:#00ff9c}
-.btn{background:#00ff9c;color:#000;padding:10px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px}
-.btn.blue{background:#4da6ff;color:#fff}
-.btn.red{background:#ff4d4d;color:#fff}
-.input{width:100%;padding:12px;border-radius:8px;border:none;margin:6px 0}
-table{width:100%;border-collapse:collapse}
-th,td{padding:12px;border-bottom:1px solid #333;text-align:center}
-a{color:#4da6ff;text-decoration:none}
-.ticker{overflow:hidden;white-space:nowrap;background:#0e1530;padding:10px;border-radius:10px}
-.ticker span{display:inline-block;padding-right:60px;animation:scroll 18s linear infinite}
-@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0a0f1f;
+  color:#fff;
+}
+
+.hidden { display:none; }
+.container { max-width:1100px; margin:auto; padding:10px; }
+
+.card {
+  background:#111a33;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow: 0 0 10px rgba(0,255,156,0.2);
+}
+
+h2, h3 { color:#00ff9c; }
+.btn {
+  background:#00ff9c;
+  color:#000;
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 0;
+  width:100%;
+  box-sizing:border-box;
+}
+.btn.blue { background:#4da6ff; color:#fff; }
+.btn.red { background:#ff4d4d; color:#fff; }
+
+.input {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin:6px 0;
+  box-sizing:border-box;
+  font-size:16px;
+}
+
+table { width:100%; border-collapse:collapse; margin-bottom:10px; }
+th, td {
+  padding:12px;
+  border-bottom:1px solid #333;
+  text-align:center;
+  font-size:14px;
+}
+
+a { color:#4da6ff; text-decoration:none; }
+
+.ticker {
+  overflow:hidden;
+  white-space:nowrap;
+  background:#0e1530;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+.ticker span {
+  display:inline-block;
+  padding-right:60px;
+  animation:scroll 18s linear infinite;
+}
+@keyframes scroll {
+  0% { transform:translateX(100%) }
+  100% { transform:translateX(-100%) }
+}
+
+/* Responsivo para telas pequenas */
+@media (min-width: 768px) {
+  .btn, .input { width:auto; }
+  table th, table td { font-size:16px; }
+}
 </style>
 </head>
+
 <body>
-<div class="container"><!-- LOGIN --><section id="login" class="card">
+<div class="container">
+
+<!-- LOGIN -->
+<section id="login" class="card">
 <h2>Entrar</h2>
 <input class="input" id="loginPhone" placeholder="Número (9 dígitos)">
 <input class="input" id="loginPass" type="password" placeholder="Senha (6 números)">
 <button class="btn" onclick="login()">Entrar</button>
-<p><a href="#" onclick="show('register')">Criar conta</a> | <a href="https://chat.whatsapp.com/DNlPVfwPQBP1rzpOxPiVo1">Recuperar conta</a></p>
-</section><!-- REGISTRO --><section id="register" class="card hidden">
+<p>
+<a href="#" onclick="show('register')">Criar conta</a> | 
+<a href="https://chat.whatsapp.com/DNlPVfwPQBP1rzpOxPiVo1">Recuperar conta</a>
+</p>
+</section>
+
+<!-- REGISTRO -->
+<section id="register" class="card hidden">
 <h2>Criar Conta</h2>
 <input class="input" id="regPhone" placeholder="Número (9 dígitos)">
 <input class="input" id="regPass" type="password" placeholder="Senha (6 números)">
 <button class="btn" onclick="register()">Registrar</button>
 <button class="btn blue" onclick="show('login')">Voltar</button>
-</section><!-- DASHBOARD --><section id="dash" class="hidden">
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" class="hidden">
 <div class="card">
 <h2>Painel do Usuário</h2>
 <button class="btn blue" onclick="show('plans')">Novo Investimento</button>
@@ -56,8 +125,12 @@ a{color:#4da6ff;text-decoration:none}
 <h3>Meus Investimentos</h3>
 <div id="myInvest"></div>
 </div>
-</section><!-- PLANOS --><section id="plans" class="card hidden">
+</section>
+
+<!-- PLANOS -->
+<section id="plans" class="card hidden">
 <h3>Planos de Investimento</h3>
+<div style="overflow-x:auto;">
 <table>
 <tr><th>Valor</th><th>Retorno</th><th>Dias</th><th>Ação</th></tr>
 <tr><td>500 MT</td><td>1300 MT</td><td>24h</td><td><button class="btn" onclick="invest(500,1300,'24h')">Investir</button></td></tr>
@@ -66,8 +139,12 @@ a{color:#4da6ff;text-decoration:none}
 <tr><td>5000 MT</td><td>15000 MT</td><td>5 dias</td><td><button class="btn" onclick="invest(5000,15000,'5 dias')">Investir</button></td></tr>
 <tr><td>10000 MT</td><td>32000 MT</td><td>7 dias</td><td><button class="btn" onclick="invest(10000,32000,'7 dias')">Investir</button></td></tr>
 </table>
+</div>
 <button class="btn blue" onclick="show('dash')">Voltar</button>
-</section><!-- INVESTIR --><section id="invest" class="card hidden">
+</section>
+
+<!-- INVESTIR -->
+<section id="invest" class="card hidden">
 <h3>Como Investir</h3>
 <ol>
 <li>Digite <b>*898#</b></li>
@@ -82,12 +159,19 @@ a{color:#4da6ff;text-decoration:none}
 <input class="input" id="txid" placeholder="ID da transação">
 <button class="btn" onclick="confirmTx()">Mandar</button>
 <button class="btn blue" onclick="show('plans')">Voltar</button>
-</section><!-- HISTÓRICO --><section id="history" class="card hidden">
+</section>
+
+<!-- HISTÓRICO -->
+<section id="history" class="card hidden">
 <h3>Histórico</h3>
 <div id="hist"></div>
 <button class="btn blue" onclick="show('dash')">Voltar</button>
-</section><!-- EXTRATOS --><section id="extract" class="card hidden">
+</section>
+
+<!-- EXTRATOS -->
+<section id="extract" class="card hidden">
 <h3>Extratos</h3>
+<div style="overflow-x:auto;">
 <table>
 <tr><th>Nome</th><th>Valor</th></tr>
 <tr><td>João M.</td><td>1300 MT</td></tr>
@@ -97,24 +181,69 @@ a{color:#4da6ff;text-decoration:none}
 <tr><td>Paulo R.</td><td>32000 MT</td></tr>
 <tr><td>Elisa K.</td><td>2600 MT</td></tr>
 </table>
+</div>
 <button class="btn blue" onclick="show('dash')">Voltar</button>
-</section><div class="ticker">
+</section>
+
+<div class="ticker">
 <span>✔ João recebeu 1300 MT • ✔ Ana recebeu 2600 MT • ✔ Carlos recebeu 6000 MT • ✔ Maria recebeu 15000 MT • ✔ Paulo recebeu 32000 MT</span>
 </div>
+
 <p><a href="https://chat.whatsapp.com/DNlPVfwPQBP1rzpOxPiVo1">👉 Entrar no Grupo VIP</a></p>
-</div><script>
+
+</div>
+
+<script>
 let user=null;
 let currentInvest=null;
-function show(id){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");}
-function register(){const p=regPhone.value.trim();const s=regPass.value.trim();if(p.length!==9||s.length!==6){alert("Número 9 dígitos e senha 6 números");return;}user={phone:p,pass:s,inv:[]};localStorage.setItem("user",JSON.stringify(user));alert("Conta criada com sucesso");show("login");}
-function login(){const saved=localStorage.getItem("user");if(!saved){alert("Registe-se primeiro");return;}user=JSON.parse(saved);if(loginPhone.value===user.phone && loginPass.value===user.pass){show("dash");loadInv();}else{alert("Dados incorretos");}}
-function logout(){show("login");}
-function invest(v,r,d){currentInvest={v,r,d,status:"Pendente"};show("invest");}
-function confirmTx(){if(!txid.value){alert("Digite o ID");return;}user.inv.push(currentInvest);localStorage.setItem("user",JSON.stringify(user));show("dash");loadInv();}
-function loadInv(){let html="";user.inv.forEach(i=>{html+=`<p>${i.v} MT → ${i.r} MT (${i.d}) - <b>${i.status}</b></p>`;});myInvest.innerHTML=html||"Nenhum investimento ainda";hist.innerHTML=html;}
-</script></body>
-</html>
-    
-  </body>
-  
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function register(){
+  const p=regPhone.value.trim();
+  const s=regPass.value.trim();
+  if(p.length!==9 || s.length!==6){alert("Número 9 dígitos e senha 6 números"); return;}
+  user={phone:p, pass:s, inv:[]};
+  localStorage.setItem("user", JSON.stringify(user));
+  alert("Conta criada com sucesso");
+  show("login");
+}
+
+function login(){
+  const saved=localStorage.getItem("user");
+  if(!saved){alert("Registe-se primeiro"); return;}
+  user=JSON.parse(saved);
+  if(loginPhone.value===user.phone && loginPass.value===user.pass){
+    show("dash"); loadInv();
+  } else { alert("Dados incorretos"); }
+}
+
+function logout(){ show("login"); }
+
+function invest(v,r,d){
+  currentInvest={v,r,d,status:"Pendente"};
+  show("invest");
+}
+
+function confirmTx(){
+  if(!txid.value){alert("Digite o ID"); return;}
+  user.inv.push(currentInvest);
+  localStorage.setItem("user", JSON.stringify(user));
+  show("dash");
+  loadInv();
+}
+
+function loadInv(){
+  let html="";
+  user.inv.forEach(i=>{
+    html+=`<p>${i.v} MT → ${i.r} MT (${i.d}) - <b>${i.status}</b></p>`;
+  });
+  myInvest.innerHTML=html || "Nenhum investimento ainda";
+  hist.innerHTML=html;
+}
+</script>
+</body>
 </html>
